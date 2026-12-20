@@ -15,7 +15,7 @@ import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
   private static final String HOME = "https://syllabusandtimetracker.vercel.app/teacher.html";
-  private static final String UPDATE_ORIGIN = "";
+  private static final String UPDATE_ORIGIN = "https://jgw-app-updates.vercel.app";
   private static final String APP_ID = "teacher-android";
   private static final String PLATFORM = "android";
   private WebView web;
