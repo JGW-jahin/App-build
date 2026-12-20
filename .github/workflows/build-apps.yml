@@ -24,11 +24,13 @@ jobs:
           java-version: "17"
       - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
       - name: Install Android SDK components
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Build both apps
         working-directory: delivery/apps/android
-        run: ./gradlew --no-daemon :timer:assembleDebug :teacher:assembleDebug :timer:assembleRelease :teacher:assembleRelease
+        run: gradle --no-daemon :timer:assembleDebug :teacher:assembleDebug :timer:assembleRelease :teacher:assembleRelease
       - name: Collect APKs
         run: |
           mkdir -p output/android
