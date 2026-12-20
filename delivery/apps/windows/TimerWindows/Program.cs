@@ -9,7 +9,7 @@ namespace TimerWindows;
 internal static class Program { [STAThread] static void Main(){ ApplicationConfiguration.Initialize(); Application.Run(new MainForm()); } }
 internal sealed class MainForm : Form {
  private const string HomeUrl="https://syllabusandtimetracker.vercel.app/";
- private const string UpdateOrigin="https://jgw-app-updates.vercel.app";
+ private const string UpdateOrigin="https://timer-app-update.vercel.app";
  private const string AppId="timer-windows";
  private readonly WebView2 browser=new(){Dock=DockStyle.Fill};
  private readonly HttpClient http=new(){Timeout=TimeSpan.FromSeconds(12)};
