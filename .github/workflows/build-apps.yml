@@ -10,7 +10,7 @@ on:
       - "delivery/scripts/**"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android:
@@ -64,3 +64,31 @@ jobs:
           path: output/windows/timer.exe
           if-no-files-found: error
           retention-days: 14
+
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [android, windows]
+    steps:
+      - name: Download Android APKs
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apks
+          path: release-assets/android
+      - name: Download Windows EXE
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-timer-exe
+          path: release-assets/windows
+      - name: Publish release with all app files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          TAG="build-${RUN_NUMBER}"
+          gh release create "$TAG" \
+            release-assets/android/*.apk \
+            release-assets/windows/timer.exe \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "JGW Apps Build ${RUN_NUMBER}" \
+            --notes "Automated build. DEBUG APKs are for testing only. RELEASE APKs are unsigned and require the publisher's signing key for production updates."
